@@ -24,6 +24,5 @@ jobs:
         uses: willo32/google-drive-upload-action@v1.1.0
         with:
           credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
-          filename: "repository-backup.zip"
-          folderId: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
-          overwrite: "true" # Forces it to overwrite the existing file instead of creating duplicates
+          target: "repository-backup.zip"
+          parent_folder_id: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
