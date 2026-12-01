@@ -246,11 +246,14 @@ body.menu-open { overflow: hidden; height: 100vh; }
 .article-meta { font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-size: 14px; color: #6b6b6b; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .article-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: #a8d339; }
 
-/* Cover - rectangle, shown first (above the title), full image with no cropping. Width: 75% computer, 80% tablet, 90% mobile */
+/* Cover - rectangle, shown first (above the title), full image with no cropping.
+   Width: 70% computer, 86% tablet, 90% mobile; never taller than 70% of the screen */
 .blog-article article.post { display: flex; flex-direction: column; }
 .back-link { order: -2; align-self: flex-start; }
-.article-image { order: -1; width: 75%; max-width: none; margin: 0 auto 36px; background: transparent; border: 0; border-radius: 0; overflow: visible; }
-.article-image img { width: 100%; height: auto; max-width: 100%; display: block; border-radius: 0; }
+.article-image { order: -1; width: 100%; margin: 0 auto 36px; padding: 0; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.article-image img { display: block; margin: 0 auto; width: 70%; max-width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 0; }
+@media (min-width: 768px) and (max-width: 1024px) { .article-image img { width: 86%; } }
+@media (max-width: 767px) { .article-image img { width: 90vw; max-width: 100%; } }
 
 /* Contents list */
 .post-toc { background: #f4f8fb; border: 1px solid #e3edf5; border-left: 4px solid #a8d339; border-radius: 0 14px 14px 0; padding: 20px 24px; margin: 0 0 40px; font-family: Georgia, 'Times New Roman', Times, serif; }
@@ -335,7 +338,8 @@ body.menu-open { overflow: hidden; height: 100vh; }
 .pb-cards.style-outline .pb-card { border: 1.5px solid #cfe0ee; }
 .pb-cards.style-tint .pb-card { background: #eaf3fa; }
 .pb-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(39,120,183,.18); }
-.pb-card-img img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.pb-card-img { padding: 16px 16px 0; }
+.pb-card-img img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: clamp(180px, 22vw, 300px); border-radius: 8px; }
 .pb-card-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; font-size: 14.5px; line-height: 1.75; color: #555555; }
 .pb-card-body > * { margin: 0; }
 .post-content .pb-card-body h3 { margin: 0; font-size: 17px; line-height: 1.35; color: #0e428c; }
@@ -344,8 +348,8 @@ body.menu-open { overflow: hidden; height: 100vh; }
 /* Numbered cards - the SJ exercise card look */
 .pb-cards.style-numbered .pb-card { padding: 24px; border: 1px solid #eef3f8; box-shadow: 0 6px 20px rgba(14,66,140,.08); }
 .pb-card-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2778b7, #a8d339); color: #ffffff; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 14px; flex-shrink: 0; }
-.pb-cards.style-numbered .pb-card-img { width: 100%; max-width: 300px; aspect-ratio: 1 / 1; margin: 10px auto; border-radius: 10px; overflow: hidden; background: #f4f8fb; }
-.pb-cards.style-numbered .pb-card-img img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.pb-cards.style-numbered .pb-card-img { width: 100%; max-width: 300px; aspect-ratio: 1 / 1; margin: 10px auto; padding: 0; border-radius: 10px; overflow: hidden; background: #f4f8fb; }
+.pb-cards.style-numbered .pb-card-img img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .pb-cards.style-numbered .pb-card-body { padding: 0; }
 .post-content .pb-cards.style-numbered .pb-card-body h3 { text-align: center; margin-top: 16px; }
 
@@ -422,7 +426,7 @@ body.menu-open { overflow: hidden; height: 100vh; }
 
 .blog-article { padding: 32px 0 60px; }
 .article-header { margin-bottom: 30px; }
-.article-image { margin-bottom: 36px; width: 80%; max-width: none; }
+.article-image { margin-bottom: 36px; }
 .pb-card-grid, .pb-cards.cols-4 .pb-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pb-gallery.cols-4 .pb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pb-cta { padding: 36px 22px; }
@@ -448,7 +452,7 @@ body.menu-open { overflow: hidden; height: 100vh; }
 .back-link { font-size: 13px; margin-bottom: 24px; }
 .article-badge { font-size: 11px; padding: 5px 14px; margin-bottom: 16px; }
 .article-meta { font-size: 12.5px; gap: 8px; }
-.article-image { border-radius: 12px; margin-bottom: 30px; width: 90%; max-width: none; }
+.article-image { margin-bottom: 30px; }
 .post-content { font-size: 15px; }
 .post-content blockquote { font-size: 16px; padding-left: 16px; }
 .pb-card-grid, .pb-cards.cols-2 .pb-card-grid, .pb-cards.cols-4 .pb-card-grid { grid-template-columns: 1fr; }
@@ -481,7 +485,7 @@ body.menu-open { overflow: hidden; height: 100vh; }
 .resource-card[hidden] { display: none; }
 
 /* Resource Thumbnail */
-.resource-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background:#ffffff; border: 2px dashed #cfe0ee; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.resource-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #f4f8fb; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .resource-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 /* Resource Info */
