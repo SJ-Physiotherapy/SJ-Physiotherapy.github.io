@@ -1,0 +1,29 @@
+name: Automated Google Drive Backup
+
+on:
+  schedule:
+    # This automatically triggers the backup every single day at 12:00 AM Midnight IST (6:30 PM UTC)
+    - cron: '30 18 * * *'
+  workflow_dispatch: # This adds a manual "Run" button so you can test it anytime
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Ensures full repository history is fetched
+
+      - name: Create Zip Archive
+        run: |
+          # Packs your whole repository into a clean zip archive, skipping the heavy internal .git folder
+          zip -r repository-backup.zip . -x "*.git*"
+
+      - name: Upload and Overwrite to Google Drive
+        uses: adityassarkar/upload-to-google-drive@v2
+        with:
+          credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
+          filename: "repository-backup.zip"
+          folderId: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
+          overwrite: "true" # Forces it to overwrite the existing file instead of creating duplicates
