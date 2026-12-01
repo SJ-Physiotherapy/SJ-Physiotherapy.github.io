@@ -24,5 +24,5 @@ jobs:
         with:
           credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
           filename: "repository-backup.zip"
-          folderId: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
+          folderId: "1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
           overwrite: "true"
