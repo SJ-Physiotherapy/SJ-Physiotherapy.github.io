@@ -21,7 +21,7 @@ jobs:
           zip -r repository-backup.zip . -x "*.git*"
 
       - name: Upload and Overwrite to Google Drive
-        uses: adityassarkar/upload-to-google-drive@v2
+        uses: willo32/google-drive-upload-action@v1.1.0
         with:
           credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
           filename: "repository-backup.zip"
