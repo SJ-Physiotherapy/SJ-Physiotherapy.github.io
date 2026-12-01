@@ -13,16 +13,16 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # Ensures full repository history is fetched
+          fetch-depth: 0
 
       - name: Create Zip Archive
         run: |
-          # Packs your whole repository into a clean zip archive, skipping the heavy internal .git folder
           zip -r repository-backup.zip . -x "*.git*"
 
       - name: Upload and Overwrite to Google Drive
-        uses: willo32/google-drive-upload-action@v1.1.0
+        uses: logickoder/g-drive-upload@v1
         with:
           credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
-          target: "repository-backup.zip"
-          parent_folder_id: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
+          filename: "repository-backup.zip"
+          folderId: "https://drive.google.com/drive/folders/1akGzPOdi-zZ60YcQuwx98B4iMxItP4fZ"
+          overwrite: "true"
