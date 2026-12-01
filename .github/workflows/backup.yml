@@ -20,7 +20,7 @@ jobs:
           zip -r repository-backup.zip . -x "*.git*"
 
       - name: Upload and Overwrite to Google Drive
-        uses: logickoder/g-drive-upload@v1
+        uses: logickoder/google-drive-upload@main
         with:
           credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
           filename: "repository-backup.zip"
